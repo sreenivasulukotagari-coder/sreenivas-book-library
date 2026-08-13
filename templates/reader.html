@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Reading {{ book['title'] }} | Sreenivas Books{% endblock %}
+{% block content %}
+<div class="reader-head">
+  <div>
+    <h1>{{ book['title'] }}</h1>
+    <p>By {{ book['author'] }}</p>
+  </div>
+  <a class="btn secondary" href="{{ url_for('download', book_id=book['id']) }}">⬇️ Download PDF</a>
+</div>
+<div class="pdf-wrap">
+  <iframe title="PDF reader" src="{{ url_for('serve_pdf', filename=book['pdf']) }}"></iframe>
+</div>
+{% endblock %}

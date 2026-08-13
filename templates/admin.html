@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <p class="eyebrow">CONTROL PANEL</p>
+    <h1>Manage Books</h1>
+  </div>
+  <a class="btn primary" href="{{ url_for('add_book') }}">＋ Add Book</a>
+</div>
+
+<div class="admin-list">
+{% for book in books %}
+  <div class="admin-row">
+    <img src="{{ url_for('static', filename='uploads/covers/' + book['cover']) }}" alt="">
+    <div>
+      <strong>{{ book['title'] }}</strong>
+      <p>{{ book['author'] }}</p>
+    </div>
+    <a class="btn secondary" href="{{ url_for('book_detail', book_id=book['id']) }}">View</a>
+    <form method="post" action="{{ url_for('delete_book', book_id=book['id']) }}" onsubmit="return confirm('Delete this book?');">
+      <button class="btn danger" type="submit">Delete</button>
+    </form>
+  </div>
+{% else %}
+  <div class="empty">No books yet.</div>
+{% endfor %}
+</div>
+{% endblock %}

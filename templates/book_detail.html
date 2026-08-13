@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ book['title'] }} | Sreenivas Books{% endblock %}
+{% block content %}
+<div class="book-detail">
+  <div>
+    <img class="detail-cover" src="{{ url_for('static', filename='uploads/covers/' + book['cover']) }}" alt="{{ book['title'] }}">
+  </div>
+  <div class="detail-info">
+    <span class="tag">{{ book['category'] or 'Book' }}</span>
+    <h1>{{ book['title'] }}</h1>
+    <h3>By {{ book['author'] }}</h3>
+    <p class="description">{{ book['description'] or 'No description available.' }}</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('read_book', book_id=book['id']) }}">📖 Read Online</a>
+      <a class="btn secondary" href="{{ url_for('download', book_id=book['id']) }}">⬇️ Download Free</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
