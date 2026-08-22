@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+books.db
+static/uploads/covers/*
+static/uploads/books/*
+!static/uploads/covers/.gitkeep
+!static/uploads/books/.gitkeep

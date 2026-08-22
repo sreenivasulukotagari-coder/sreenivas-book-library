@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="form-card narrow">
+  <p class="eyebrow">ADMIN</p>
+  <h1>Admin Login</h1>
+  <form method="post">
+    <label>Username</label>
+    <input name="username" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button class="btn primary full" type="submit">Login</button>
+  </form>
+  <p class="hint">Set ADMIN_USERNAME and ADMIN_PASSWORD in your environment before deploying.</p>
+</div>
+{% endblock %}

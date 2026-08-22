@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Add Book{% endblock %}
+{% block content %}
+<div class="form-card">
+  <p class="eyebrow">PUBLISH</p>
+  <h1>Add a New Book</h1>
+  <form method="post" enctype="multipart/form-data">
+    <label>Book Title *</label>
+    <input name="title" required placeholder="Example: మనసుల మధ్య దూరం">
+
+    <label>Author *</label>
+    <input name="author" required value="SREENIVAS KOTAGARI">
+
+    <label>Category</label>
+    <input name="category" placeholder="Telugu Novel">
+
+    <label>Description</label>
+    <textarea name="description" rows="6" placeholder="Short description of your book"></textarea>
+
+    <label>Cover Image *</label>
+    <input type="file" name="cover" accept=".png,.jpg,.jpeg,.webp" required>
+
+    <label>Book PDF *</label>
+    <input type="file" name="pdf" accept=".pdf" required>
+
+    <button class="btn primary" type="submit">Publish Book</button>
+  </form>
+</div>
+{% endblock %}
